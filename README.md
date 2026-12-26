@@ -4,6 +4,8 @@
 
 A security linter for Dockerfiles. It finds containers that run as root, secrets stored in image layers, unverified downloads and unpinned base images, and explains how to fix each one. No dependencies.
 
+![dockerfile-auditor running in a terminal](docs/screenshot.webp)
+
 ## Install and run
 
 ```bash
