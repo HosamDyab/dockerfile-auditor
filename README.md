@@ -60,12 +60,15 @@ Multi-stage builds are understood: a root user in a build stage is fine, and a `
 
 ## GitHub Actions
 
-```yaml
-- run: pip install git+https://github.com/HosamDyab/dockerfile-auditor
-- run: dockerfile-auditor Dockerfile --format github --fail-on medium
-```
+One step. Findings appear as annotations next to the line in the pull request.
 
-Findings then appear next to the line in the pull request.
+```yaml
+- uses: actions/checkout@v4
+- uses: HosamDyab/dockerfile-auditor@v1
+  with:
+    files: Dockerfile
+    fail-on: high
+```
 
 ## Limits
 

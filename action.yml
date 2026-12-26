@@ -1,0 +1,28 @@
+name: dockerfile-auditor
+description: Checks Dockerfiles for security problems and marks them in the pull request
+author: Hosam Dyab
+branding:
+  icon: shield
+  color: blue
+inputs:
+  files:
+    description: Dockerfiles to check, separated by spaces
+    default: Dockerfile
+  fail-on:
+    description: low, medium or high
+    default: medium
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - name: Audit
+      shell: bash
+      env:
+        AUDIT_FILES: ${{ inputs.files }}
+        AUDIT_LEVEL: ${{ inputs.fail-on }}
+      run: |
+        export PYTHONPATH="$GITHUB_ACTION_PATH"
+        read -r -a files <<< "$AUDIT_FILES"
+        python -m dockerfile_auditor --format github --fail-on "$AUDIT_LEVEL" "${files[@]}"
