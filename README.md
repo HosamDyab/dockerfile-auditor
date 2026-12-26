@@ -1,3 +1,5 @@
+![dockerfile-auditor, by Hosam Dyab](docs/banner.webp)
+
 # dockerfile-auditor
 
 [![CI](https://github.com/HosamDyab/dockerfile-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/HosamDyab/dockerfile-auditor/actions/workflows/ci.yml)
@@ -68,6 +70,10 @@ Findings then appear next to the line in the pull request.
 ## Limits
 
 Only the Dockerfile is read. Vulnerable packages inside the image need an image scanner such as Trivy, and run-time options like `--privileged` are not visible here. If the base image already sets an unprivileged user, DF002 is a false alarm.
+
+## Tests
+
+![Test run of dockerfile-auditor, shortened](docs/tests.webp)
 
 ## Development
 
